@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { SITIO } from '../config';
 const datos = { '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: 'es', mainEntity: { '@type': 'Person', name: 'Jorge', url: new URL('/sobre-mi/', Astro.site).href, image: new URL('/img/fotos/jorge-valle.webp', Astro.site).href, sameAs: SITIO.instagram ? [`https://www.instagram.com/${SITIO.instagram}/`] : undefined } };
 ---
-<Base datos={datos} titulo="Sobre mí: Jorge, senderista de Teulada | Buenaventuras" descripcion="Soy Jorge, de Teulada. Senderismo, escalada, una temporada en los Alpes suizos y una sierra favorita: Bèrnia.">
+<Base datos={datos} titulo="Sobre mí: Jorge, senderista de la Marina Alta | Buenaventuras" descripcion="Soy Jorge, de la Marina Alta. Senderismo, escalada, una temporada en los Alpes suizos y una sierra favorita: Bèrnia.">
   <article>
     <header class="caja cabecera">
       <h1>Hola, soy Jorge</h1>
