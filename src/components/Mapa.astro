@@ -1,0 +1,27 @@
+---
+// Límites municipales: Instituto Geográfico Nacional (CC BY 4.0), vía es-atlas.
+import mapa from '../lib/mapa.json';
+const { rutas, actual } = Astro.props;
+const { W, H, tierra, comarca, lim, lon0, lat1, k, s } = mapa;
+const xy = ([lon, lat]: number[]) => [(lon - lon0) * k * s, (lat1 - lat) * s];
+const pueblos = [['Dénia', 640, 160], ['Xàbia', 770, 330], ['Teulada', 706, 462], ['Calp', 612, 566], ['Pego', 400, 176], ['Xaló', 520, 432], ['Benissa', 600, 500]] as const;
+---
+<svg class="mapa" viewBox="70 45 1110 610" role={actual ? 'img' : 'group'} aria-label={actual ? 'Situación de la ruta en la Marina Alta' : 'Mapa de la Marina Alta con las rutas'}>
+  <rect class="m-mar" width="1300" height={H} />
+  <path class="m-ola" d="M880 130q14 -9 28 0t28 0 28 0M1010 350q14 -9 28 0t28 0M770 620q14 -9 28 0t28 0 28 0M640 95q14 -9 28 0t28 0" />
+  <path class="m-tierra" d={tierra} />
+  <path class="m-comarca" d={comarca} />
+  <path class="m-lim" d={lim} />
+  <text class="m-agua" x="930" y="540">Mediterráneo</text>
+  {pueblos.map(([n, x, y]) => <text class="m-pueblo" x={x} y={y}>{n}</text>)}
+  {rutas.map((r: any) => {
+    const [x, y] = xy(r.data.coord), izq = r.data.etiqueta === 'izquierda', yo = !actual || r.id === actual;
+    return (
+      <a href={`/rutas/${r.id}/`} class:list={['m-pin', r.data.paisaje, { apagado: !yo }]} aria-label={r.data.nombre}>
+        <path d={`M${x} ${y}c-5 -14 -17 -20 -17 -34a17 17 0 0 1 34 0c0 14 -12 20 -17 34z`} />
+        <circle cx={x} cy={y - 34} r="6" />
+        {yo && <text x={izq ? x - 24 : x + 24} y={y - 27} text-anchor={izq ? 'end' : 'start'}>{r.data.nombre}</text>}
+      </a>
+    );
+  })}
+</svg>

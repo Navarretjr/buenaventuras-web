@@ -1,0 +1,13 @@
+---
+const { d } = Astro.props;
+const n = (v: number) => v.toLocaleString('es-ES');
+---
+<ul class="datos">
+  <li class={`dif ${d.dificultad === 'media' ? 'media' : d.dificultad === 'fácil' ? 'facil' : 'dificil'}`}>
+    <svg viewBox="0 0 30 18" aria-hidden="true"><path d={d.dificultad === 'fácil' ? 'M1 17L15 12L29 17Z' : d.dificultad === 'media' ? 'M1 17L15 6L29 17Z' : 'M1 17L13 1L19 8L23 5L29 17Z'} /></svg>
+    <span class="oculto">Dificultad </span>{d.dificultad[0].toUpperCase() + d.dificultad.slice(1)}
+  </li>
+  <li>{n(d.km)} km</li>
+  <li>{d.horas}</li>
+  {d.desnivel && <li>{n(d.desnivel)} m de subida</li>}
+</ul>

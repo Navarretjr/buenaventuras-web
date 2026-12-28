@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
+const rutas = (await getCollection('rutas', (r) => !r.data.borrador)).sort((a, b) => a.data.km - b.data.km);
+const usa = (v: string) => rutas.some((r) => r.data.dificultad === v);
+const difs = [['fácil', 'facil', 'Fácil'], ['media', 'media', 'Media'], ['difícil', 'dificil', 'Difícil']].filter(([v]) => usa(v));
+const datos = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: rutas.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.data.nombre, url: new URL(`/rutas/${r.id}/`, Astro.site).href })) };
+---
+<Base datos={datos} titulo="Rutas por la Marina Alta según dificultad | Buenaventuras" descripcion="Compara las rutas por la Marina Alta de la más corta a la más larga y filtra por costa o montaña y por dificultad, con kilómetros y tiempo.">
+  <section class="caja cabecera">
+    <h1>Rutas por la Marina Alta</h1>
+    <p>De la más corta a la más larga. Filtra por paisaje o por dificultad.</p>
+  </section>
+  <section class="caja buscador">
+    <form class="filtros">
+      <fieldset><legend>Paisaje</legend>
+        <label><input type="radio" name="p" value="todo" checked />Todo</label>
+        <label><input type="radio" name="p" value="costa" />Costa</label>
+        <label><input type="radio" name="p" value="monte" />Montaña</label>
+      </fieldset>
+      <fieldset><legend>Dificultad</legend>
+        <label><input type="radio" name="d" value="todo" checked />Todas</label>
+        {difs.map(([, v, t]) => <label><input type="radio" name="d" value={v} />{t}</label>)}
+      </fieldset>
+    </form>
+    <div class="lista">{rutas.map((r) => <Tarjeta r={r} />)}</div>
+  </section>
+</Base>

@@ -1,0 +1,13 @@
+---
+import Datos from './Datos.astro';
+const { r, grande } = Astro.props;
+const d = r.data;
+---
+<article class:list={['ruta', { grande }]} data-paisaje={d.paisaje} data-dif={d.dificultad}>
+  <a href={`/rutas/${r.id}/`}>
+    <img src={`/img/rutas/${d.imagen}.webp`} alt={d.imagenAlt} width="1600" height="1000" srcset={`/img/rutas/${d.imagen}-p.webp 800w, /img/rutas/${d.imagen}.webp 1800w`} sizes={grande ? '(max-width: 640px) 100vw, 36rem' : '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 24rem'} loading="lazy" />
+    <h3>{d.nombre}</h3>
+  </a>
+  <p>{d.resumen}</p>
+  <Datos d={d} />
+</article>

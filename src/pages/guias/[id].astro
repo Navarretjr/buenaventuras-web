@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+export async function getStaticPaths() {
+  return (await getCollection('guias', (p) => !p.data.borrador)).map((g) => ({ params: { id: g.id }, props: { g } }));
+}
+const { g } = Astro.props;
+const { Content } = await render(g);
+const d = g.data, act = d.actualizado ?? d.fecha;
+const url = new URL(`/guias/${g.id}/`, Astro.site).href;
+const datos = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Article', headline: d.titulo, description: d.descripcion, inLanguage: 'es', mainEntityOfPage: url, image: new URL('/img/og.jpg', Astro.site).href, datePublished: d.fecha.toISOString(), dateModified: act.toISOString(), author: { '@type': 'Person', name: 'Jorge', url: new URL('/sobre-mi/', Astro.site).href } },
+  { '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Guías', '/guias/'], [d.titulo, `/guias/${g.id}/`]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(u, Astro.site).href })) },
+] };
+---
+<Base titulo={d.titulo} descripcion={d.descripcion} publicado={d.fecha} modificado={act} tipo="article" datos={datos}>
+  <article class="caja texto">
+    <p class="volver"><a href="/guias/">Todas las guías</a></p>
+    <h1>{d.titulo}</h1>
+    <div class="prosa"><Content /></div>
+  </article>
+</Base>

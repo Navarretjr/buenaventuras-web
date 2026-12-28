@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Secretos: nunca al repositorio
+.env
+.env.*
+*.pem
+*.key

@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const guias = await getCollection('guias', (p) => !p.data.borrador);
+---
+<Base titulo="Guías de senderismo | Buenaventuras" descripcion="Guías prácticas para preparar una salida a la montaña: qué llevar, qué dejar en casa y qué regalar a quien no para quieto.">
+  <section class="caja cabecera"><h1>Guías para salir preparado</h1><p>Qué meter en la mochila, qué dejar en casa y qué regalar a quien no para quieto.</p></section>
+  <section class="caja antes sola"><ul>{guias.map((g) => <li><a href={`/guias/${g.id}/`}><h2>{g.data.titulo}</h2></a><p>{g.data.descripcion}</p></li>)}</ul></section>
+</Base>

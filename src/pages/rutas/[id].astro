@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Mapa from '../../components/Mapa.astro';
+import Datos from '../../components/Datos.astro';
+export async function getStaticPaths() {
+  const rutas = await getCollection('rutas', (r) => !r.data.borrador);
+  return rutas.map((r) => ({ params: { id: r.id }, props: { r, rutas } }));
+}
+const { r, rutas } = Astro.props;
+const { Content } = await render(r);
+const d = r.data;
+const url = new URL(`/rutas/${r.id}/`, Astro.site).href;
+const og = `/img/rutas/${d.imagen}-og.jpg`;
+const act = d.actualizado ?? d.fecha;
+const fecha = act.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const datos = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Article', headline: d.titulo, description: d.descripcion, inLanguage: 'es', mainEntityOfPage: url, image: new URL(og, Astro.site).href, datePublished: d.fecha.toISOString(), dateModified: act.toISOString(), contentLocation: { '@type': 'Place', name: `${d.nombre}, ${d.municipio}`, geo: { '@type': 'GeoCoordinates', latitude: d.coord[1], longitude: d.coord[0] } }, author: { '@type': 'Person', name: 'Jorge', url: new URL('/sobre-mi/', Astro.site).href } },
+  { '@type': 'BreadcrumbList', itemListElement: [['Inicio', '/'], ['Rutas', '/rutas/'], [d.nombre, `/rutas/${r.id}/`]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(u, Astro.site).href })) },
+] };
+---
+<Base titulo={d.titulo} descripcion={d.descripcion} og={og} ogAlt={d.imagenAlt} publicado={d.fecha} modificado={act} tipo="article" datos={datos}>
+  <article>
+    <header class="caja cabecera">
+      <p class="volver"><a href="/rutas/">Todas las rutas</a></p>
+      <h1>{d.titulo}</h1>
+      <Datos d={d} />
+    </header>
+    <img class="cartel" src={`/img/rutas/${d.imagen}.webp`} alt={d.imagenAlt} width="1600" height="1000" srcset={`/img/rutas/${d.imagen}-p.webp 800w, /img/rutas/${d.imagen}.webp 1800w`} sizes="100vw" fetchpriority="high" />
+    <div class="caja cuerpo">
+      <div class="prosa">
+        {d.aviso && <p class="aviso">{d.aviso}</p>}
+        <Content />
+        {d.fotos.length > 0 && <div class="fotos">{d.fotos.map((f) => <figure><img src={f.src} alt={f.alt} width={f.ancho} height={f.alto} loading="lazy" /><figcaption>{f.pie}</figcaption></figure>)}</div>}
+        <p class="fecha">Datos revisados el {fecha}. Los accesos y las normas cambian: compruébalos antes de salir.</p>
+      </div>
+      <aside>
+        <Mapa rutas={rutas} actual={r.id} />
+        <dl>
+          <dt>Municipio</dt><dd>{d.municipio}</dd>
+          <dt>Salida</dt><dd>{d.inicio}</dd>
+          <dt>Tipo</dt><dd>{d.tipo}</dd>
+          {d.sendero && <><dt>Señalización</dt><dd>{d.sendero}</dd></>}
+        </dl>
+                <a class="btn" rel="nofollow" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.comoLlegar)}`}>Cómo llegar en Google Maps</a>
+      </aside>
+    </div>
+  </article>
+</Base>

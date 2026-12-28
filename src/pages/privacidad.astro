@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Dato from '../components/Dato.astro';
+import { SITIO } from '../config';
+---
+<Base titulo="Privacidad y cookies | Buenaventuras" descripcion="Política de privacidad y cookies de buenaventuras.es." noindex>
+  <article class="caja texto"><h1>Privacidad y cookies</h1><div class="prosa">
+    <h2>Cookies</h2><p>Esta web no instala cookies propias, ni de publicidad ni de analítica. Por eso no verás ningún aviso para aceptarlas.</p>
+    <h2>Qué datos se tratan</h2><p>No hay registro, formularios ni pagos. Solo se tratan datos en dos casos:</p>
+    <ul><li><strong>Si escribes un correo:</strong> tu dirección y lo que cuentes, únicamente para responderte. La base legal es tu consentimiento, y se conservan el tiempo necesario para atenderte.</li><li><strong>Al visitar la web:</strong> el proveedor de alojamiento trata datos técnicos como la dirección IP para servir la página y protegerla.</li></ul>
+    <h2>Responsable y derechos</h2><p>El responsable es <Dato v={SITIO.titular} que="nombre y apellidos" />. Puedes pedir el acceso, la rectificación, la supresión, la limitación, la oposición o la portabilidad de tus datos en <Dato v={SITIO.email} que="correo" />. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>
+  </div></article>
+</Base>

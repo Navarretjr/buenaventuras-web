@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITIO } from '../config';
+const datos = { '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: 'es', mainEntity: { '@type': 'Person', name: 'Jorge', url: new URL('/sobre-mi/', Astro.site).href, image: new URL('/img/fotos/jorge-valle.webp', Astro.site).href, sameAs: SITIO.instagram ? [`https://www.instagram.com/${SITIO.instagram}/`] : undefined } };
+---
+<Base datos={datos} titulo="Sobre mí: Jorge, senderista de Teulada | Buenaventuras" descripcion="Soy Jorge, de Teulada. Senderismo, escalada, una temporada en los Alpes suizos y una sierra favorita: Bèrnia.">
+  <article>
+    <header class="caja cabecera">
+      <h1>Hola, soy Jorge</h1>
+      <p>Soy de la Marina Alta, Alicante, me gusta la aventura y siempre tengo ganas de ver qué hay detrás de la siguiente montaña.</p>
+    </header>
+    <img class="cartel alto" src="/img/fotos/jorge-valle.webp" alt="Jorge con los bastones en alto en un valle de los Alpes suizos" width="1900" height="905" fetchpriority="high" />
+
+    <div class="caja tramos">
+      <section class="tramo">
+        <div class="prosa">
+          <h2>Criado entre el mar y el monte</h2>
+          <p>Desde pequeño he estado rodeado de costa, bosque y montaña. He vivido siempre en una casa de campo, y me encanta tener la naturaleza cerca.</p>
+          <p>Mi ruta favorita de la Marina Alta es, sin duda, <a href="/rutas/serra-de-bernia/">la de Bèrnia</a>. También era una de las favoritas de mi abuelo, que le tenía mucho aprecio a esa sierra.</p>
+        </div>
+        <img src="/img/fotos/jorge-bernia.webp" alt="Jorge de espaldas, con mochila, en el sendero de Bèrnia" width="1100" height="1467" loading="lazy" />
+      </section>
+
+      <section class="tramo">
+        <div class="prosa">
+          <h2>Escalar, dentro y fuera</h2>
+          <p>La escalada es uno de mis hobbies. La practico en rocódromo y en roca natural.</p>
+        </div>
+        <img src="/img/fotos/jorge-escalada.webp" alt="Jorge escalando una placa de roca natural con cuerda" width="1100" height="1467" loading="lazy" />
+      </section>
+
+      <section class="tramo doble">
+        <div class="prosa">
+          <h2>Los Alpes suizos</h2>
+          <p>Trabajé una temporada en Suiza y en los días libres disfrutaba de la montaña. Los Alpes me encantaron, me parecen impresionantes.</p>
+        </div>
+        <img src="/img/fotos/jorge-alpes.webp" alt="Jorge en un prado de alta montaña, con cumbres y un valle detrás" width="1100" height="1467" loading="lazy" />
+        <img src="/img/fotos/jorge-cresta.webp" alt="Silueta de Jorge caminando por una cresta de roca oscura" width="1100" height="1467" loading="lazy" />
+      </section>
+
+      <section class="tramo doble">
+        <div class="prosa">
+          <h2>Japón, el viaje que más me marcó</h2>
+          <p>Viví en Tokio, y la cultura y los templos fueron todo un descubrimiento. Conocer una cultura tan diferente me enriqueció mucho.</p>
+        </div>
+        <img src="/img/fotos/japon-castillo.webp" alt="El castillo de Osaka, blanco y con tejados verdes, detrás de un árbol" width="1100" height="966" loading="lazy" />
+        <img src="/img/fotos/jorge-japon.webp" alt="Jorge junto al foso y las murallas del castillo de Osaka" width="1100" height="966" loading="lazy" />
+      </section>
+    </div>
+
+    <div class="caja resto">
+      <div class="prosa">
+        <h2>Y esta web</h2>
+        <p>Buenaventuras es mi cuaderno de rutas por la comarca. También es un proyecto propio que voy mejorando poco a poco.</p>
+        <h2>Contacto</h2>
+        {SITIO.email && <p>Escríbeme a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>}
+
+      </div>
+    </div>
+  </article>
+</Base>

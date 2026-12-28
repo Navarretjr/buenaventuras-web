@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Mapa from '../components/Mapa.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+const rutas = (await getCollection('rutas', (r) => !r.data.borrador)).sort((a, b) => a.data.nombre.localeCompare(b.data.nombre, 'es'));
+const guias = await getCollection('guias', (p) => !p.data.borrador);
+const destacadas = rutas.filter((r) => r.data.destacada).slice(0, 2);
+const datos = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Buenaventuras', alternateName: 'buenaventuras.es', url: Astro.site!.href, inLanguage: 'es', author: { '@type': 'Person', name: 'Jorge', url: new URL('/sobre-mi/', Astro.site).href } };
+---
+<Base titulo="Rutas de senderismo en la Marina Alta | Buenaventuras" descripcion="Rutas a pie por la Marina Alta: Montgó, Peñón de Ifach, Bèrnia, Barranc de l'Infern y la costa de Benitatxell y Xàbia, con mapa y dificultad." datos={datos}>
+  <script is:inline slot="head" src="/js/portada.js" type="module"></script>
+  <section class="portada">
+    <video autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+      <source src="/video/portada-movil.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)" />
+      <source src="/video/portada.mp4" type="video/mp4" />
+    </video>
+    <div class="rotulo">
+      <h1>Piérdete por la Marina Alta</h1>
+      <p>Rutas a pie entre el Montgó, el Peñón de Ifach y las sierras del interior.</p>
+    </div>
+    <button class="pausa" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" /><path class="p2" d="M8 5l11 7-11 7z" /></svg></button>
+  </section>
+
+  <section class="caja comarca">
+    <div>
+      <h2>Elige por dónde empezar</h2>
+      <ul class="indice">
+        {rutas.map((r) => <li><a href={`/rutas/${r.id}/`}><b>{r.data.nombre}</b><span>{r.data.municipio}, {r.data.km.toLocaleString('es-ES')} km</span></a></li>)}
+      </ul>
+    </div>
+    <figure><Mapa rutas={rutas} /><figcaption>Mapa esquemático de la comarca.</figcaption></figure>
+  </section>
+
+  <section class="franja"><div class="caja">
+    <div class="tit"><h2>Dos para estrenarse en la comarca</h2><a href="/rutas/">Ver todas las rutas</a></div>
+    <div class="dos">{destacadas.map((r) => <Tarjeta r={r} grande />)}</div>
+  </div></section>
+
+  <section class="caja antes">
+    <h2>Antes de salir</h2>
+    <ul>{guias.map((g) => <li><a href={`/guias/${g.id}/`}><h3>{g.data.titulo}</h3></a><p>{g.data.descripcion}</p></li>)}</ul>
+  </section>
+</Base>

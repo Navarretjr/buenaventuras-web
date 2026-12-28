@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Dato from '../components/Dato.astro';
+import { SITIO } from '../config';
+---
+<Base titulo="Aviso legal | Buenaventuras" descripcion="Aviso legal de buenaventuras.es." noindex>
+  <article class="caja texto"><h1>Aviso legal</h1><div class="prosa">
+    <h2>Quién lleva esta web</h2>
+    <ul>
+      <li>Nombre: <Dato v={SITIO.titular} que="nombre y apellidos" /></li>
+      <li>Correo: <Dato v={SITIO.email} que="correo" /></li>
+      {SITIO.nif && <li>NIF: {SITIO.nif}</li>}
+      {SITIO.domicilio && <li>Domicilio: {SITIO.domicilio}</li>}
+    </ul>
+    <h2>Qué es</h2><p>Un blog personal de senderismo en la Marina Alta, que también es un proyecto de portfolio. No vende productos ni servicios, no lleva publicidad y no tiene enlaces de afiliado.</p>
+    <h2>Información sobre rutas</h2><p>Los datos son orientativos y pueden cambiar. Comprueba el estado del camino, la previsión del tiempo y las normas de acceso antes de salir, y valora si la ruta se ajusta a tu experiencia.</p>
+    <h2>Contenidos</h2><p>Los textos y las fotos propias no pueden usarse con fines comerciales sin permiso. Límites municipales del mapa: Instituto Geográfico Nacional, CC BY 4.0.</p>
+  </div></article>
+</Base>
