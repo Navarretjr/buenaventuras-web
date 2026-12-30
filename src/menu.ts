@@ -1,7 +1,7 @@
 import { SITIO } from './config';
 
 // ─── MENÚ Y PIE ───
-// Para añadir un apartado, escribe una línea: ['Texto', '/direccion/'].
+// Para añadir un apartado, escribir una línea: ['Texto', '/direccion/'].
 const instagram = ['Instagram', `https://www.instagram.com/${SITIO.instagram}/`];
 const correo = `mailto:${SITIO.email}`;
 
