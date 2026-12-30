@@ -144,6 +144,7 @@ a.m-pin:is(:hover,:focus-visible,.viva) g{transform:scale(1.35)}a.m-pin:is(:hove
 .prosa h2{font-size:2.1rem;margin:2.1em 0 .5em}.prosa>h2:first-child{margin-top:0}.prosa h3{margin:1.5em 0 .4em}
 .prosa ul,.prosa ol{padding-left:1.25rem;margin:0 0 1.2em}.prosa li{margin:.35em 0}.prosa li::marker{color:var(--almendro);font-weight:700}
 .prosa a{color:var(--mar)}.prosa a:hover{color:var(--almendro)}.fecha{margin-top:2.5em;font-size:1.05rem;color:var(--suave)}
+.prosa>figure{margin:1.75rem 0 0;max-width:28rem}.prosa>figure img{width:100%;height:auto}.prosa>figure figcaption{margin-top:.5rem;font-size:1.05rem;line-height:1.35;color:var(--suave)}
 .fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:2.5rem;align-items:start}.fotos figure{margin:0}.fotos figure:only-child{max-width:28rem}.fotos img{width:100%}.fotos figcaption{margin-top:.5rem;font-size:1.05rem;line-height:1.35;color:var(--suave)}
 .credito{font-size:1.05rem;color:var(--suave);margin:-2.4rem 0 2rem}
 .cartel.alto{object-position:20% 85%}

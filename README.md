@@ -34,4 +34,3 @@ Desarrollada con ayuda de IA para el código y la configuración.
 Los textos y las fotos propias no se pueden reutilizar sin permiso.
 Límites municipales del mapa: Instituto Geográfico Nacional, CC BY 4.0.
 Tiempo: Open-Meteo.com, CC BY 4.0.
-Foto de la torre del Cap d'Or: Joanbanjo, CC BY-SA 4.0.
