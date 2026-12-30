@@ -24,7 +24,6 @@ fotos:
     pie: "La Cala del Moraig desde arriba."
     ancho: 1100
     alto: 1467
-destacada: true
 ---
 
 La Ruta dels Penya-segats une dos calas de El Poble Nou de Benitatxell por un sendero colgado a media altura del acantilado, con el Puig Llorença a un lado y el mar al otro. Es corta y está señalizada, pero la bajada final pide atención.

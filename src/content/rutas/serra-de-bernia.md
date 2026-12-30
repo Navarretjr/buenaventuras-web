@@ -24,7 +24,6 @@ fotos:
     pie: "El sendero, con el valle abajo."
     ancho: 1100
     alto: 1467
-destacada: true
 ---
 
 Bèrnia es la muralla que separa la Marina Alta de la Baixa. Esta circular le da la vuelta y la cruza por dentro, a través del **Forat**, un agujero natural de lado a lado de la montaña.

@@ -2,14 +2,18 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Mapa from '../components/Mapa.astro';
-import Tarjeta from '../components/Tarjeta.astro';
+import Flecha from '../components/Flecha.astro';
+import Tiempo from '../components/Tiempo.astro';
 const rutas = (await getCollection('rutas', (r) => !r.data.borrador)).sort((a, b) => a.data.nombre.localeCompare(b.data.nombre, 'es'));
 const guias = await getCollection('guias', (p) => !p.data.borrador);
-const destacadas = rutas.filter((r) => r.data.destacada).slice(0, 2);
 const datos = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Buenaventuras', alternateName: 'buenaventuras.es', url: Astro.site!.href, inLanguage: 'es', author: { '@type': 'Person', name: 'Jorge', url: new URL('/sobre-mi/', Astro.site).href } };
 ---
-<Base titulo="Rutas de senderismo en la Marina Alta | Buenaventuras" descripcion="Rutas a pie por la Marina Alta: Montgó, Peñón de Ifach, Bèrnia, Barranc de l'Infern y la costa de Benitatxell y Xàbia, con mapa y dificultad." datos={datos}>
-  <script is:inline slot="head" src="/js/portada.js" type="module"></script>
+<Base titulo="Rutas de senderismo en la Marina Alta | Buenaventuras" descripcion="Rutas a pie por la Marina Alta: Montgó, Peñón de Ifach, Bèrnia, Cap d'Or, Barranc de l'Infern y la costa de Benissa y Xàbia, con mapa y dificultad." datos={datos}>
+  <Fragment slot="head">
+    <script is:inline src="/js/portada.js" type="module"></script>
+    <script is:inline src="/js/mapa.js" type="module"></script>
+    <script is:inline src="/js/tiempo.js" type="module"></script>
+  </Fragment>
   <section class="portada">
     <video autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
       <source src="/video/portada-movil.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)" />
@@ -27,19 +31,16 @@ const datos = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Bue
     <div>
       <h2>Elige por dónde empezar</h2>
       <ul class="indice">
-        {rutas.map((r) => <li><a href={`/rutas/${r.id}/`}><b>{r.data.nombre}</b><span>{r.data.municipio}, {r.data.km.toLocaleString('es-ES')} km</span></a></li>)}
+        {rutas.map((r) => <li><a href={`/rutas/${r.id}/`}><span><b>{r.data.nombre}</b>{r.data.municipio}, {r.data.km.toLocaleString('es-ES')}{'\u00a0'}km</span><Flecha /></a></li>)}
       </ul>
     </div>
     <figure><Mapa rutas={rutas} /><figcaption>Mapa esquemático de la comarca.</figcaption></figure>
   </section>
 
-  <section class="franja"><div class="caja">
-    <div class="tit"><h2>Dos para estrenarse en la comarca</h2><a href="/rutas/">Ver todas las rutas</a></div>
-    <div class="dos">{destacadas.map((r) => <Tarjeta r={r} grande />)}</div>
-  </div></section>
+  <Tiempo />
 
   <section class="caja antes">
     <h2>Antes de salir</h2>
-    <ul>{guias.map((g) => <li><a href={`/guias/${g.id}/`}><h3>{g.data.titulo}</h3></a><p>{g.data.descripcion}</p></li>)}</ul>
+    <ul class="indice">{guias.map((g) => <li><a href={`/guias/${g.id}/`}><span><b>{g.data.titulo}</b>{g.data.descripcion}</span><Flecha /></a></li>)}</ul>
   </section>
 </Base>

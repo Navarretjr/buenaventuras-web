@@ -6,9 +6,10 @@ Proyecto personal de Jorge Navarro.
 
 ## Tecnología
 
-- Astro y TypeScript, con salida 100 % estática
+- Astro y TypeScript, con páginas estáticas
 - Rutas y guías en Markdown, validadas con un esquema
-- Mapa en SVG propio, sin servicios externos
+- Mapa e iconos en SVG propio, sin servicios externos
+- Un Worker de Cloudflare sirve la previsión del tiempo (Open-Meteo) con caché de 30 minutos
 - Despliegue automático en Cloudflare Workers con cada push
 
 ## Seguridad
@@ -32,3 +33,5 @@ Desarrollada con ayuda de IA para el código y la configuración.
 
 Los textos y las fotos propias no se pueden reutilizar sin permiso.
 Límites municipales del mapa: Instituto Geográfico Nacional, CC BY 4.0.
+Tiempo: Open-Meteo.com, CC BY 4.0.
+Foto de la torre del Cap d'Or: Joanbanjo, CC BY-SA 4.0.

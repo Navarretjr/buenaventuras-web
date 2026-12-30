@@ -1,11 +1,16 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Bloque from '../../components/Bloque.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
 export async function getStaticPaths() {
   return (await getCollection('guias', (p) => !p.data.borrador)).map((g) => ({ params: { id: g.id }, props: { g } }));
 }
 const { g } = Astro.props;
 const { Content } = await render(g);
+const rutas = (await getCollection('rutas', (r) => !r.data.borrador)).filter((r) => g.data.rutas.includes(r.id));
+const conLista = g.data.bloques.some((b) => b.tipo === 'marcar');
+const imprescindibles = g.data.bloques.filter((b) => b.tipo === 'marcar' && !b.extra).flatMap((b) => b.lista).length;
 const d = g.data, act = d.actualizado ?? d.fecha;
 const url = new URL(`/guias/${g.id}/`, Astro.site).href;
 const datos = { '@context': 'https://schema.org', '@graph': [
@@ -14,9 +19,13 @@ const datos = { '@context': 'https://schema.org', '@graph': [
 ] };
 ---
 <Base titulo={d.titulo} descripcion={d.descripcion} publicado={d.fecha} modificado={act} tipo="article" datos={datos}>
-  <article class="caja texto">
+  {conLista && <script is:inline slot="head" src="/js/mochila.js" type="module"></script>}
+  <article class="caja texto ficha">
     <p class="volver"><a href="/guias/">Todas las guías</a></p>
     <h1>{d.titulo}</h1>
     <div class="prosa"><Content /></div>
+    {conLista && <div class="mochila" hidden><output></output><progress max={imprescindibles} value="0" aria-label="Imprescindibles en la mochila"></progress><button type="button">Vaciar</button></div>}
+    {d.bloques.map((b) => <Bloque b={b} />)}
   </article>
+  {rutas.length > 0 && <section class="caja otras"><h2>¿Y ahora adónde?</h2><div class="lista">{rutas.map((r) => <Tarjeta r={r} />)}</div></section>}
 </Base>

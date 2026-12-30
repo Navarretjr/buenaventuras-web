@@ -1,0 +1,24 @@
+---
+import Icono from './Icono.astro';
+const { b } = Astro.props;
+---
+{b.tipo === 'aviso' ? (
+  <section class:list={['nota', b.tono]}><h2>{b.titulo}</h2><p>{b.texto}</p>{b.enlace && <a class="btn" href={b.enlace[1]}>{b.enlace[0]}</a>}</section>
+) : (
+  <section class="bloque">
+    <h2>{b.titulo}</h2>
+    {b.texto && <p>{b.texto}</p>}
+    {b.tipo === 'marcar' && <ul class="marcable">{b.lista.map((x: any) => <li><label><input type="checkbox" value={x.icono} data-extra={b.extra ? '' : undefined} /><Icono n={x.icono} /><span><b>{x.nombre}</b>{x.texto}</span></label></li>)}</ul>}
+    {b.tipo === 'lista' && <ul class="llana">{b.lista.map((x: any) => <li><b>{x.nombre}</b> {x.texto}</li>)}</ul>}
+    {b.tipo === 'tarjetas' && <ul class="fichas">{b.lista.map((x: any) => <li><Icono n={x.icono} /><div><h3>{x.nombre}</h3>{x.texto && <p>{x.texto}</p>}</div></li>)}</ul>}
+    {b.tipo === 'pasos' && <ol class="pasos">{b.lista.map((x: any) => <li><Icono n={x.icono} /><div><h3>{x.nombre}</h3><p>{x.texto}{x.enlace && <> <a href={x.enlace[1]}>{x.enlace[0]}</a>.</>}</p></div></li>)}</ol>}
+    {b.tipo === 'capas' && <div class="capas">
+      <svg viewBox="0 0 330 190" aria-hidden="true">
+        <g transform="translate(4 38) scale(2.9)"><path fill="#b83d63" d="M16 6L3 13l4 11 6-3v22h22V21l6 3 4-11-13-7c-2 5-14 5-16 0z" /></g>
+        <g transform="translate(88 24) scale(3.1)"><path fill="#fff" d="M16 4L1 12l5 21 7-2v14h22V31l7 2 5-21-15-8z" /><path fill="#2f7350" d="M17 6L3 13l4 18 7-2v14h20V29l7 2 4-18-14-7c-2 4-12 4-14 0z" /><path stroke="#f3e3c8" stroke-width="1.5" d="M24 9v12" /></g>
+        <g transform="translate(176 8) scale(3.3)"><path fill="#fff" d="M16 2L1 10l3 25 8-1v12h24V34l8 1 3-25-15-8z" /><path fill="#f2b63c" d="M17 7h14l11 5 3 21-8 1-2-9v19H13V25l-2 9-8-1 3-21z" /><path fill="#c98a10" d="M16 7c2 6 14 6 16 0l-3-4H19z" /><path stroke="#16323d" stroke-width="1.5" d="M24 12v32" /></g>
+      </svg>
+      <ol>{b.lista.map((x: any) => <li><h3>{x.nombre}</h3><p>{x.texto}</p></li>)}</ol>
+    </div>}
+  </section>
+)}

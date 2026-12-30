@@ -18,8 +18,10 @@ const pueblos = [['Dénia', 640, 160], ['Xàbia', 770, 330], ['Teulada', 706, 46
     const [x, y] = xy(r.data.coord), izq = r.data.etiqueta === 'izquierda', yo = !actual || r.id === actual;
     return (
       <a href={`/rutas/${r.id}/`} class:list={['m-pin', r.data.paisaje, { apagado: !yo }]} aria-label={r.data.nombre}>
-        <path d={`M${x} ${y}c-5 -14 -17 -20 -17 -34a17 17 0 0 1 34 0c0 14 -12 20 -17 34z`} />
-        <circle cx={x} cy={y - 34} r="6" />
+        <g>
+          <path d={`M${x} ${y}c-5 -14 -17 -20 -17 -34a17 17 0 0 1 34 0c0 14 -12 20 -17 34z`} />
+          <circle cx={x} cy={y - 34} r="6" />
+        </g>
         {yo && <text x={izq ? x - 24 : x + 24} y={y - 27} text-anchor={izq ? 'end' : 'start'}>{r.data.nombre}</text>}
       </a>
     );

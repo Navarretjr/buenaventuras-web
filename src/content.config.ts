@@ -32,12 +32,25 @@ export const collections = {
       aviso: z.string().optional(),
       imagen: z.string(), // public/img/rutas/<imagen>.webp, <imagen>-p.webp y <imagen>-og.jpg
       imagenAlt: z.string(),
-      destacada: z.boolean().default(false),
+      credito: z.object({ autor: z.string(), enlace: z.string() }).optional(), // solo fotos ajenas CC BY-SA 4.0
       fotos: z.array(z.object({ src: z.string(), alt: z.string(), pie: z.string(), ancho: z.number(), alto: z.number() })).default([]),
     }),
   }),
   guias: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/guias' }),
-    schema: z.object(base),
+    schema: z.object({
+      ...base,
+      dibujo: z.enum(['mochila', 'regalo']), // src/components/Estampa.astro
+      bloques: z.array(z.object({
+        tipo: z.enum(['marcar', 'tarjetas', 'pasos', 'capas', 'lista', 'aviso']),
+        titulo: z.string(),
+        texto: z.string().optional(),
+        tono: z.enum(['alerta', 'calma']).optional(), // color del recuadro
+        extra: z.boolean().default(false), // en «marcar»: no cuenta para tener la mochila lista
+        enlace: z.tuple([z.string(), z.string()]).optional(),
+        lista: z.array(z.object({ icono: z.string().optional(), nombre: z.string(), texto: z.string().optional(), enlace: z.tuple([z.string(), z.string()]).optional() })).default([]),
+      })),
+      rutas: z.array(z.string()).default([]), // rutas que se enseñan al final
+    }),
   }),
 };

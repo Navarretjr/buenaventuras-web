@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Dato from '../components/Dato.astro';
+import Credito from '../components/Credito.astro';
+import { getCollection } from 'astro:content';
 import { SITIO } from '../config';
+const ajenas = await getCollection('rutas', (r) => !r.data.borrador && !!r.data.credito);
 ---
 <Base titulo="Aviso legal | Buenaventuras" descripcion="Aviso legal de buenaventuras.es." noindex>
   <article class="caja texto"><h1>Aviso legal</h1><div class="prosa">
@@ -14,6 +17,7 @@ import { SITIO } from '../config';
     </ul>
     <h2>Qué es</h2><p>Un blog personal de senderismo en la Marina Alta, que también es un proyecto de portfolio. No vende productos ni servicios, no lleva publicidad y no tiene enlaces de afiliado.</p>
     <h2>Información sobre rutas</h2><p>Los datos son orientativos y pueden cambiar. Comprueba el estado del camino, la previsión del tiempo y las normas de acceso antes de salir, y valora si la ruta se ajusta a tu experiencia.</p>
-    <h2>Contenidos</h2><p>Los textos y las fotos propias no pueden usarse con fines comerciales sin permiso. Límites municipales del mapa: Instituto Geográfico Nacional, CC BY 4.0.</p>
+    <h2>Contenidos</h2><p>Los textos y las fotos propias no pueden usarse con fines comerciales sin permiso. Límites municipales del mapa: Instituto Geográfico Nacional, CC BY 4.0. Previsión del tiempo: <a href="https://open-meteo.com/">Open-Meteo.com</a>, CC BY 4.0, resumida para esta web.</p>
+    {ajenas.map((r) => <p>{r.data.nombre}: <Credito c={r.data.credito} /></p>)}
   </div></article>
 </Base>

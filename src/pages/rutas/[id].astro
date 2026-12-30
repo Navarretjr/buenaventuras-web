@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Mapa from '../../components/Mapa.astro';
 import Datos from '../../components/Datos.astro';
+import Credito from '../../components/Credito.astro';
 export async function getStaticPaths() {
   const rutas = await getCollection('rutas', (r) => !r.data.borrador);
   return rutas.map((r) => ({ params: { id: r.id }, props: { r, rutas } }));
@@ -29,6 +30,7 @@ const datos = { '@context': 'https://schema.org', '@graph': [
     <img class="cartel" src={`/img/rutas/${d.imagen}.webp`} alt={d.imagenAlt} width="1600" height="1000" srcset={`/img/rutas/${d.imagen}-p.webp 800w, /img/rutas/${d.imagen}.webp 1800w`} sizes="100vw" fetchpriority="high" />
     <div class="caja cuerpo">
       <div class="prosa">
+        {d.credito && <p class="credito"><Credito c={d.credito} /></p>}
         {d.aviso && <p class="aviso">{d.aviso}</p>}
         <Content />
         {d.fotos.length > 0 && <div class="fotos">{d.fotos.map((f) => <figure><img src={f.src} alt={f.alt} width={f.ancho} height={f.alto} loading="lazy" /><figcaption>{f.pie}</figcaption></figure>)}</div>}
@@ -42,7 +44,7 @@ const datos = { '@context': 'https://schema.org', '@graph': [
           <dt>Tipo</dt><dd>{d.tipo}</dd>
           {d.sendero && <><dt>Señalización</dt><dd>{d.sendero}</dd></>}
         </dl>
-                <a class="btn" rel="nofollow" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.comoLlegar)}`}>Cómo llegar en Google Maps</a>
+        <a class="btn" rel="nofollow" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.comoLlegar)}`}>Cómo llegar en Google Maps</a>
       </aside>
     </div>
   </article>
